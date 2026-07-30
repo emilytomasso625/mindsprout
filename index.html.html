@@ -1,0 +1,1073 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mindsprout - Protect Your Memory Daily</title>
+  <style>
+    /* CSS RESET & VARIABLES - GARDEN THEME */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    :root {
+      --color-bg: #E3EDE6; /* Lush garden morning green */
+      --color-surface: #FFFFFF;
+      --color-primary-teal: #235E56;
+      --color-teal-dark: #143A35;
+      --color-teal-light: #D5E5DE;
+      --color-accent-terracotta: #C85A32; /* Terracotta pot tone */
+      --color-accent-peach: #FAF2EC;
+      --color-accent-flower: #D96B85; /* Soft blossom pink */
+      --color-accent-sun: #E5A93B; /* Warm sunlight gold */
+      --color-text-main: #1A2E28;
+      --color-text-muted: #4A635B;
+      --color-border: #BCD4C7;
+      --shadow-soft: 0 12px 35px rgba(35, 94, 86, 0.1);
+      --shadow-hover: 0 18px 40px rgba(35, 94, 86, 0.15);
+      
+      --font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --max-width: 840px;
+    }
+
+    body {
+      background-color: var(--color-bg);
+      color: var(--color-text-main);
+      font-family: var(--font-family);
+      line-height: 1.65;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* GARDEN ATMOSPHERE BACKGROUND GLOWS & VINES */
+    .garden-canopy {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 350px;
+      background: linear-gradient(180deg, rgba(35, 94, 86, 0.12) 0%, rgba(227, 237, 230, 0) 100%);
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    .bg-shape {
+      position: absolute;
+      pointer-events: none;
+      z-index: -1;
+      opacity: 0.18;
+    }
+
+    .shape-sun {
+      top: 60px;
+      right: 12%;
+      width: 140px;
+      height: 140px;
+      background: var(--color-accent-sun);
+      border-radius: 50%;
+      filter: blur(20px);
+    }
+
+    .shape-petal-1 {
+      top: 350px;
+      left: 5%;
+      width: 120px;
+      height: 120px;
+      background: var(--color-accent-flower);
+      border-radius: 60% 40% 70% 30% / 50% 50% 50% 50%;
+    }
+
+    .shape-petal-2 {
+      top: 900px;
+      right: 5%;
+      width: 160px;
+      height: 160px;
+      background: #7DA87B;
+      border-radius: 50% 50% 30% 70% / 60% 40% 60% 40%;
+    }
+
+    .bg-plant {
+      position: absolute;
+      pointer-events: none;
+      z-index: -1;
+      opacity: 0.22;
+    }
+
+    .plant-1 {
+      top: 40px;
+      left: 25px;
+      width: 150px;
+      transform: rotate(-20deg);
+    }
+
+    .plant-2 {
+      top: 500px;
+      right: 25px;
+      width: 170px;
+      transform: rotate(20deg);
+    }
+
+    .plant-3 {
+      top: 1150px;
+      left: 20px;
+      width: 160px;
+      transform: rotate(40deg);
+    }
+
+    .plant-4 {
+      bottom: 80px;
+      right: 25px;
+      width: 190px;
+      transform: rotate(-15deg);
+    }
+
+    /* TYPOGRAPHY */
+    h1, h2, h3 {
+      color: var(--color-teal-dark);
+      line-height: 1.25;
+      font-weight: 700;
+    }
+
+    h1 {
+      font-size: 2.3rem;
+      margin-bottom: 1.2rem;
+      letter-spacing: -0.5px;
+    }
+
+    h2 {
+      font-size: 1.75rem;
+      margin-bottom: 1rem;
+      letter-spacing: -0.3px;
+    }
+
+    h3 {
+      font-size: 1.2rem;
+      margin-bottom: 0.5rem;
+      color: var(--color-primary-teal);
+    }
+
+    p {
+      font-size: 1.1rem;
+      color: var(--color-text-main);
+      margin-bottom: 1.2rem;
+    }
+
+    .subtext {
+      color: var(--color-text-muted);
+      font-size: 1.05rem;
+    }
+
+    /* HEADER & BRANDING */
+    header {
+      width: 100%;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 2px solid var(--color-border);
+      padding: 1.2rem 1.8rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 4px 20px rgba(35, 94, 86, 0.05);
+      max-width: 100%;
+    }
+
+    .logo-container {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      gap: 12px;
+      cursor: pointer;
+    }
+
+    .brand-logo-icon {
+      width: 42px;
+      height: 48px;
+      display: block;
+      flex-shrink: 0;
+    }
+
+    .brand-name {
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: var(--color-primary-teal);
+      letter-spacing: -0.5px;
+    }
+
+    /* NAV BUTTONS */
+    .nav-buttons {
+      display: flex;
+      gap: 10px;
+    }
+
+    .nav-btn {
+      background: #FFFFFF;
+      color: var(--color-primary-teal);
+      border: 2px solid var(--color-primary-teal);
+      padding: 0.5rem 1.1rem;
+      font-size: 0.95rem;
+      font-weight: 700;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      box-shadow: 0 2px 8px rgba(35,94,86,0.06);
+    }
+
+    .nav-btn.active, .nav-btn:hover {
+      background: var(--color-primary-teal);
+      color: #FFFFFF;
+      transform: translateY(-1px);
+    }
+
+    /* CONTAINER & SECTIONS */
+    main {
+      width: 100%;
+      max-width: var(--max-width);
+      padding: 2rem 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 2.5rem;
+      margin-bottom: 4rem;
+      z-index: 2;
+      position: relative;
+    }
+
+    .view-section {
+      display: flex;
+      flex-direction: column;
+      gap: 2.5rem;
+      width: 100%;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    section {
+      background: var(--color-surface);
+      padding: 2.6rem 2.4rem;
+      border-radius: 24px;
+      border: 1.5px solid var(--color-border);
+      box-shadow: var(--shadow-soft);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Subtle floral border accent on top of cards */
+    section::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 5px;
+      background: linear-gradient(90deg, #6B8E60, var(--color-primary-teal), var(--color-accent-flower));
+    }
+
+    section:hover {
+      box-shadow: var(--shadow-hover);
+      transform: translateY(-2px);
+    }
+
+    /* SECTION 1: HERO */
+    .hero {
+      text-align: center;
+      padding: 3.8rem 2rem;
+      background: linear-gradient(135deg, #FFFFFF 0%, #EBF4EE 100%);
+      border: 1.5px solid var(--color-border);
+    }
+
+    .hero h1 {
+      max-width: 720px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .hero-lead {
+      font-size: 1.2rem;
+      color: var(--color-text-muted);
+      max-width: 620px;
+      margin: 0 auto 1.5rem auto;
+    }
+
+    /* PUZZLE ILLUSTRATION CONTAINER */
+    .puzzle-card-container {
+      width: 100%;
+      max-width: 540px;
+      margin: 2rem auto 0 auto;
+      background: #FFFFFF;
+      border: 3.5px solid var(--color-primary-teal);
+      border-radius: 22px;
+      padding: 2.2rem 1.8rem;
+      position: relative;
+      box-shadow: 0 12px 30px rgba(35, 94, 86, 0.12);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .puzzle-grid-svg {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      opacity: 0.85;
+    }
+
+    .puzzle-content {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+    }
+
+    .hero-sprout-art {
+      width: 120px;
+      height: 130px;
+      margin-bottom: 0.8rem;
+      display: block;
+      filter: drop-shadow(0 4px 8px rgba(0,0,0,0.06));
+    }
+
+    .hero-brand-text {
+      font-size: 2.8rem;
+      font-weight: 800;
+      color: var(--color-primary-teal);
+      letter-spacing: -1px;
+      line-height: 1.1;
+    }
+
+    /* SECTION 2: THE PROBLEM / CAREGIVER EMPATHY */
+    .problem-box {
+      border-left: 6px solid var(--color-accent-terracotta);
+      background: var(--color-accent-peach);
+    }
+
+    .quote-text {
+      font-size: 1.25rem;
+      font-style: italic;
+      color: #9E3E21;
+      font-weight: 600;
+      margin-bottom: 1.2rem;
+      line-height: 1.5;
+    }
+
+    /* OUR GOAL SECTION */
+    .goal-box {
+      border-left: 6px solid var(--color-primary-teal);
+      background: linear-gradient(135deg, #F0F7F4 0%, #FFFFFF 100%);
+    }
+
+    /* SECTION 3: HOW IT WORKS / STEPS */
+    .steps-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1.2rem;
+      margin-top: 1.5rem;
+    }
+
+    .step-card {
+      display: flex;
+      align-items: flex-start;
+      gap: 1.2rem;
+      background: #F7FAF8;
+      padding: 1.4rem;
+      border-radius: 16px;
+      border: 1px solid var(--color-border);
+      transition: transform 0.15s ease;
+    }
+
+    .step-card:hover {
+      transform: translateX(4px);
+      border-color: var(--color-primary-teal);
+      background: #FFFFFF;
+    }
+
+    .step-number {
+      background: var(--color-primary-teal);
+      color: white;
+      font-weight: 800;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 1.1rem;
+      box-shadow: 0 4px 10px rgba(35, 94, 86, 0.2);
+    }
+
+    .step-content p {
+      margin-bottom: 0;
+      color: var(--color-text-muted);
+    }
+
+    .price-badge-wrap {
+      text-align: center;
+      margin-top: 2rem;
+    }
+
+    .price-badge {
+      display: inline-block;
+      background: linear-gradient(135deg, var(--color-teal-light) 0%, #FFFFFF 100%);
+      color: var(--color-teal-dark);
+      font-weight: 800;
+      font-size: 1.3rem;
+      padding: 0.9rem 1.8rem;
+      border-radius: 16px;
+      border: 2px solid var(--color-primary-teal);
+      box-shadow: 0 6px 15px rgba(35, 94, 86, 0.1);
+    }
+
+    /* PRODUCT SHOWCASE SECTION */
+    .product-showcase-box {
+      background: linear-gradient(180deg, #F7FBF8 0%, #FFFFFF 100%);
+      text-align: center;
+    }
+
+    .product-mockup-image {
+      width: 100%;
+      max-width: 520px;
+      height: auto;
+      margin: 1.8rem auto 1.2rem auto;
+      display: block;
+      border-radius: 18px;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.08);
+      border: 1.5px solid var(--color-border);
+    }
+
+    .bundle-contents-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.2rem;
+      margin-top: 2rem;
+      text-align: left;
+    }
+
+    .bundle-item-card {
+      background: #F7FAF8;
+      border: 1px solid var(--color-border);
+      border-radius: 16px;
+      padding: 1.4rem;
+      transition: all 0.15s ease;
+    }
+
+    .bundle-item-card:hover {
+      background: #FFFFFF;
+      box-shadow: 0 6px 15px rgba(0,0,0,0.04);
+      border-color: var(--color-primary-teal);
+    }
+
+    .bundle-item-card h4 {
+      color: var(--color-teal-dark);
+      font-size: 1.1rem;
+      margin-bottom: 0.4rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .bundle-icon {
+      color: var(--color-accent-terracotta);
+      font-weight: bold;
+      font-size: 1.2rem;
+    }
+
+    .bundle-item-card p {
+      font-size: 0.95rem;
+      margin-bottom: 0;
+      color: var(--color-text-muted);
+    }
+
+    /* FOUNDERS SECTION */
+    .founders-section {
+      background: linear-gradient(180deg, #FFFFFF 0%, #F0F7F3 100%);
+      text-align: center;
+    }
+
+    .founders-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.5rem;
+      margin-top: 1.8rem;
+    }
+
+    .founder-card {
+      background: #F7FAF8;
+      border: 1px solid var(--color-border);
+      border-radius: 18px;
+      padding: 1.8rem 1.4rem;
+      text-align: center;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.02);
+      transition: transform 0.15s ease;
+      text-decoration: none;
+      display: block;
+      color: inherit;
+    }
+
+    .founder-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--color-primary-teal);
+      background: #FFFFFF;
+    }
+
+    .founder-avatar {
+      width: 76px;
+      height: 76px;
+      background: var(--color-teal-light);
+      color: var(--color-primary-teal);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      margin: 0 auto 1rem auto;
+      border: 2px solid var(--color-primary-teal);
+    }
+
+    .founder-card h3 {
+      text-align: center;
+      margin-bottom: 0.2rem;
+    }
+
+    .founder-role {
+      color: var(--color-accent-terracotta);
+      font-weight: 600;
+      font-size: 0.95rem;
+      margin-bottom: 0.8rem;
+    }
+
+    .founder-card p {
+      font-size: 0.95rem;
+      color: var(--color-text-muted);
+      margin-bottom: 0;
+    }
+
+    /* SECTION 4: PROOF */
+    .proof-box {
+      background: #F4F8F6;
+      text-align: center;
+    }
+
+    .proof-metric {
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: var(--color-primary-teal);
+      margin-bottom: 0.6rem;
+    }
+
+    .proof-box p {
+      max-width: 700px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    /* SECTION 5: OBJECTIONS (FAQ) */
+    .faq-item {
+      margin-top: 1.5rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--color-border);
+    }
+
+    .faq-item:first-of-type {
+      border-top: none;
+      padding-top: 0;
+    }
+
+    .faq-question {
+      font-weight: 700;
+      color: var(--color-teal-dark);
+      font-size: 1.2rem;
+      margin-bottom: 0.6rem;
+      text-align: left;
+    }
+
+    .faq-item p {
+      text-align: left;
+      color: var(--color-text-muted);
+    }
+
+    /* SECTION 6: SIGN-UP CTA & FORM WRAPPER */
+    .cta-section {
+      text-align: center;
+      background: linear-gradient(135deg, var(--color-teal-light) 0%, #FFFFFF 100%);
+      border: 2px solid var(--color-primary-teal);
+      padding: 3rem 2rem;
+    }
+
+    .guarantee-box {
+      background: #FFFFFF;
+      border-radius: 16px;
+      padding: 1.6rem;
+      margin: 1.8rem 0;
+      border: 1px solid var(--color-border);
+      text-align: left;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+    }
+
+    .guarantee-box h3 {
+      text-align: left;
+      color: var(--color-teal-dark);
+      margin-bottom: 0.5rem;
+    }
+
+    .cta-button {
+      display: inline-block;
+      width: 100%;
+      max-width: 440px;
+      background: var(--color-accent-terracotta);
+      color: #FFFFFF;
+      font-size: 1.3rem;
+      font-weight: 800;
+      text-align: center;
+      padding: 1.2rem;
+      border-radius: 16px;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(200, 90, 50, 0.35);
+      transition: all 0.2s ease;
+    }
+
+    .cta-button:hover, .cta-button:focus {
+      background: #B04B26;
+      transform: translateY(-3px);
+      box-shadow: 0 12px 25px rgba(200, 90, 50, 0.45);
+      outline: none;
+    }
+
+    .cta-button:active {
+      transform: translateY(-1px);
+    }
+
+    /* FORM EMBED WRAPPER FOR FULL RESPONSIVE FIT */
+    .form-embed-wrapper {
+      width: 100%;
+      overflow: hidden;
+      margin-top: 1.8rem;
+      border-radius: 12px;
+      background: #FFFFFF;
+      border: 1px solid var(--color-border);
+    }
+
+    .form-embed-wrapper iframe {
+      width: 100% !important;
+      max-width: 100% !important;
+      height: 750px;
+      border: none;
+      display: block;
+    }
+
+    /* FOOTER */
+    footer {
+      text-align: center;
+      padding: 2.5rem 1rem;
+      color: var(--color-text-muted);
+      font-size: 0.95rem;
+      width: 100%;
+      z-index: 2;
+      position: relative;
+    }
+
+    /* RESPONSIVE MEDIA QUERIES */
+    @media (max-width: 600px) {
+      h1 { font-size: 1.7rem; }
+      h2 { font-size: 1.4rem; }
+      section { padding: 1.8rem 1.4rem; }
+      main { gap: 2rem; padding: 1rem; }
+      .hero { padding: 2.5rem 1.2rem; }
+      .bundle-contents-grid { grid-template-columns: 1fr; }
+      .price-badge { font-size: 1.1rem; width: 100%; }
+      .step-card { gap: 1rem; }
+      .hero-sprout-art { width: 100px; height: 110px; }
+      .hero-brand-text { font-size: 2.3rem; }
+      header { flex-direction: column; gap: 10px; }
+      .form-embed-wrapper iframe {
+        height: 820px; /* Taller on mobile to ensure questions are visible */
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- GARDEN ATMOSPHERE & DECORATIVE PLANTS -->
+  <div class="garden-canopy"></div>
+  <div class="bg-shape shape-sun"></div>
+  <div class="bg-shape shape-petal-1"></div>
+  <div class="bg-shape shape-petal-2"></div>
+
+  <!-- SVG Plant Motifs -->
+  <svg class="bg-plant plant-1" viewBox="0 0 100 110" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M50 55 C45 30 25 18 20 5 C40 5 48 25 50 55 Z" fill="#143A35"/>
+    <path d="M50 55 C55 25 75 18 80 5 C60 5 52 25 50 55 Z" fill="#143A35"/>
+    <path d="M50 55 C48 30 52 15 50 0 C60 10 55 35 50 55 Z" fill="#235E56"/>
+    <path d="M30 55 C28 68 25 80 30 90 C38 102 62 102 70 90 C75 80 72 68 70 55 Z" fill="#143A35"/>
+  </svg>
+
+  <svg class="bg-plant plant-2" viewBox="0 0 100 110" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M50 55 C45 30 25 18 20 5 C40 5 48 25 50 55 Z" fill="#143A35"/>
+    <path d="M50 55 C55 25 75 18 80 5 C60 5 52 25 50 55 Z" fill="#143A35"/>
+    <path d="M30 55 C28 68 25 80 30 90 C38 102 62 102 70 90 C75 80 72 68 70 55 Z" fill="#235E56"/>
+  </svg>
+
+  <svg class="bg-plant plant-3" viewBox="0 0 100 110" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M50 55 C45 30 25 18 20 5 C40 5 48 25 50 55 Z" fill="#235E56"/>
+    <path d="M50 55 C55 25 75 18 80 5 C60 5 52 25 50 55 Z" fill="#143A35"/>
+  </svg>
+
+  <svg class="bg-plant plant-4" viewBox="0 0 100 110" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M50 55 C45 30 25 18 20 5 C40 5 48 25 50 55 Z" fill="#143A35"/>
+    <path d="M50 55 C55 25 75 18 80 5 C60 5 52 25 50 55 Z" fill="#235E56"/>
+    <path d="M30 55 C28 68 25 80 30 90 C38 102 62 102 70 90 C75 80 72 68 70 55 Z" fill="#143A35"/>
+  </svg>
+
+  <!-- HEADER -->
+  <header>
+    <a onclick="switchView('shop'); return false;" class="logo-container" aria-label="Mindsprout Home">
+      <!-- Clean SVG Sprout Logo Icon -->
+      <svg class="brand-logo-icon" viewBox="0 0 100 110" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M50 55 C45 30 25 18 20 5 C40 5 48 25 50 55 Z" fill="#6B8E60" stroke="#2B6B63" stroke-width="2"/>
+        <path d="M50 55 C55 25 75 18 80 5 C60 5 52 25 50 55 Z" fill="#6B8E60" stroke="#2B6B63" stroke-width="2"/>
+        <path d="M50 55 C48 30 52 15 50 0 C60 10 55 35 50 55 Z" fill="#7A9A6E" stroke="#2B6B63" stroke-width="2"/>
+        <path d="M30 55 C28 68 25 80 30 90 C38 102 62 102 70 90 C75 80 72 68 70 55 Z" fill="#33807A" stroke="#2B6B63" stroke-width="2.5"/>
+        <ellipse cx="50" cy="55" rx="20" ry="6" fill="#D96A4B" stroke="#2B6B63" stroke-width="2"/>
+        <path d="M38 72 Q43 77 48 72" stroke="#D96A4B" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+        <path d="M52 72 Q57 77 62 72" stroke="#D96A4B" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+        <path d="M45 88 Q50 92 55 88" stroke="#D96A4B" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+      </svg>
+      <span class="brand-name">Mindsprout</span>
+    </a>
+
+    <!-- NAVIGATION SWITCHER BUTTONS -->
+    <div class="nav-buttons">
+      <button class="nav-btn active" id="btn-shop" onclick="switchView('shop')">Home</button>
+      <button class="nav-btn" id="btn-kits" onclick="switchView('kits')">Kits</button>
+      <button class="nav-btn" id="btn-about" onclick="switchView('about')">About Us</button>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- HOME VIEW (Default) -->
+    <div id="shop-view" class="view-section">
+      <!-- 1. HEADLINE SECTION -->
+      <section class="hero">
+        <h1>Mindsprout: Brain Exercise Game Bundle for $60 with Large Print Instructions.</h1>
+        <p class="hero-lead">A customized bundle of games designed to help you and your loved one actively slow down memory loss together.</p>
+        
+        <!-- TOP BUTTON -->
+        <a href="#kits-view" onclick="switchView('kits')" class="cta-button" style="display: inline-block; width: auto; max-width: 100%; padding: 0.9rem 2.2rem; margin-bottom: 1.8rem; font-size: 1.15rem;">Join us in your journey</a>
+
+        <!-- PUZZLE CONTAINER -->
+        <div class="puzzle-card-container">
+          <svg class="puzzle-grid-svg" viewBox="0 0 500 240" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+            <path d="M165 0 L165 70 C148 70 148 102 165 102 L165 138 C182 138 182 170 165 170 L165 240" stroke="#33807A" stroke-width="2.8" fill="none" opacity="0.4"/>
+            <path d="M335 0 L335 70 C352 70 352 102 335 102 L335 138 C318 138 318 170 335 170 L335 240" stroke="#33807A" stroke-width="2.8" fill="none" opacity="0.4"/>
+            <path d="M0 120 L120 120 C120 103 152 103 152 120 L230 120 C230 137 262 137 262 120 L370 120 C370 103 402 103 402 120 L500 120" stroke="#33807A" stroke-width="2.8" fill="none" opacity="0.4"/>
+          </svg>
+
+          <div class="puzzle-content">
+            <svg class="hero-sprout-art" viewBox="0 0 100 110" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M50 55 C45 30 25 18 20 5 C40 5 48 25 50 55 Z" fill="#6B8E60" stroke="#2B6B63" stroke-width="2"/>
+              <path d="M50 55 C55 25 75 18 80 5 C60 5 52 25 50 55 Z" fill="#6B8E60" stroke="#2B6B63" stroke-width="2"/>
+              <path d="M50 55 C48 30 52 15 50 0 C60 10 55 35 50 55 Z" fill="#7A9A6E" stroke="#2B6B63" stroke-width="2"/>
+              <path d="M30 55 C28 68 25 80 30 90 C38 102 62 102 70 90 C75 80 72 68 70 55 Z" fill="#33807A" stroke="#2B6B63" stroke-width="2.5"/>
+              <ellipse cx="50" cy="55" rx="20" ry="6" fill="#D96A4B" stroke="#2B6B63" stroke-width="2"/>
+              <path d="M38 72 Q43 77 48 72" stroke="#D96A4B" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+              <path d="M52 72 Q57 77 62 72" stroke="#D96A4B" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+              <path d="M45 88 Q50 92 55 88" stroke="#D96A4B" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+            </svg>
+            <span class="hero-brand-text">Mindsprout</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- VERIFIABLE PROOF SECTION -->
+      <div class="proof-section" style="padding: 20px; background: #FFFFFF; border: 1.5px solid #BCD4C7; margin: 0; border-radius: 24px; box-shadow: var(--shadow-soft);">
+        <h3 style="color: var(--color-teal-dark); font-size: 1.5rem; margin-bottom: 0.8rem;">How We Build Proof</h3>
+        <p style="font-size: 1.05rem; color: var(--color-text-main); margin-bottom: 0.8rem;">Mindsprout's game bundles are built on non-pharmacological engagement frameworks studied in occupational therapy for cognitive maintenance. While not a medical cure, structured daily matching activities are designed to support active mental engagement.</p>
+        <p style="font-size: 0.85rem; color: #4A635B; margin-top: 10px; margin-bottom: 0;">Reference: Activity-based cognitive engagement models recognized in dementia care research (e.g., Western Michigan University occupational therapy studies on reminiscent and activity kits, 2025).</p>
+      </div>
+
+      <!-- THE EXACT MOMENT IT BREAKS SECTION -->
+      <div class="real-moment-section" style="padding: 2.6rem 2.4rem; background: #FAF2EC; border-left: 6px solid #C85A32; border-radius: 24px; border-top: 1.5px solid var(--color-border); border-right: 1.5px solid var(--color-border); border-bottom: 1.5px solid var(--color-border); box-shadow: var(--shadow-soft);">
+        <h3 style="color: var(--color-teal-dark); font-size: 1.75rem; margin-bottom: 1rem; font-weight: 700;">The Exact Moment It Breaks</h3>
+        <p style="font-size: 1.1rem; color: var(--color-text-main); margin-bottom: 0;">It happens when they ask you the exact same question for the tenth time in twenty minutes, and you are completely burnt out with nothing left in you.</p>
+      </div>
+
+      <!-- CUSTOMER WORDS SECTION -->
+      <div class="customer-words" style="padding: 2.6rem 2.4rem; background: var(--color-surface); border-left: 6px solid var(--color-primary-teal); border-radius: 24px; border-top: 1.5px solid var(--color-border); border-right: 1.5px solid var(--color-border); border-bottom: 1.5px solid var(--color-border); box-shadow: var(--shadow-soft);">
+        <p style="font-size: 1.1rem; color: var(--color-text-main); margin-bottom: 0; font-style: italic;">When you are completely burnt out and trying to handle the constant, endless, repeated questions with nothing left in you, Mindsprout gives you a simple way to connect and engage.</p>
+      </div>
+
+      <!-- OFFER BOX SECTION -->
+      <div class="offer-box" style="padding: 20px; background: #FFFFFF; border: 1px solid #BCD4C7; border-radius: 8px; margin: 20px 0;">
+        <h3>The Mindsprout Offer</h3>
+        <p>For $60, you get a bundle of memory games and matching cards. Because learning new things can be hard, the bundle includes large print picture instructions so you can start playing right away.</p>
+        <p style="margin-top: 10px; font-weight: bold; color: #C85A32;">Our Guarantee: If you do not complete the starter matching puzzle five minutes faster by day 30, I will mail you two completely different memory games for free.</p>
+      </div>
+
+      <!-- 3. HOW IT WORKS / STEPS -->
+      <section>
+        <h2>How It Works</h2>
+        <p class="subtext">You get simple daily activities to help protect your memory, all for the price of a few cups of coffee.</p>
+        
+        <div class="steps-list">
+          <div class="step-card">
+            <div class="step-number">1</div>
+            <div class="step-content">
+              <h3>Open the box and read the large-print guide</h3>
+              <p>No confusing setup or hard tech. Large-print picture instructions show you exactly what to do immediately.</p>
+            </div>
+          </div>
+
+          <div class="step-card">
+            <div class="step-number">2</div>
+            <div class="step-content">
+              <h3>Play for 5 to 10 minutes a day</h3>
+              <p>Use the tactile matching cards and progressive memory puzzles designed specifically for dementia patients.</p>
+            </div>
+          </div>
+
+          <div class="step-card">
+            <div class="step-number">3</div>
+            <div class="step-content">
+              <h3>Time your starter puzzle progress</h3>
+              <p>Track how fast and smoothly you complete your initial matching puzzle throughout your first month.</p>
+            </div>
+          </div>
+
+          <div class="step-card">
+            <div class="step-number">4</div>
+            <div class="step-content">
+              <h3>Keep your mind active and steady</h3>
+              <p>Maintain daily focus, protect memory pathways, and feel confident in your daily household routine.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PRODUCT SAMPLE & BOX SHOWCASE -->
+      <section class="product-showcase-box">
+        <h2>Inside Your Mindsprout Activity Kit</h2>
+        <p class="subtext">Hands-on activity kits designed to keep minds active and lives connected.</p>
+
+        <!-- Contents Breakdown List -->
+        <div class="bundle-contents-grid">
+          <div class="bundle-item-card">
+            <h4><span class="bundle-icon">✦</span> Custom Storage Box</h4>
+            <p>Sturdy gift box with labeled compartments so cards never get lost.</p>
+          </div>
+          <div class="bundle-item-card">
+            <h4><span class="bundle-icon">✦</span> Large Matching Cards</h4>
+            <p>Thick, easy-to-grip tiles with high-contrast picture designs.</p>
+          </div>
+          <div class="bundle-item-card">
+            <h4><span class="bundle-icon">✦</span> Large-Print Guide</h4>
+            <p>Clear step-by-step visual instructions with zero tiny font text.</p>
+          </div>
+          <div class="bundle-item-card">
+            <h4><span class="bundle-icon">✦</span> 30-Day Tracker Card</h4>
+            <p>Simple checklist card to monitor your daily puzzle speeds easily.</p>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- KITS VIEW -->
+    <div id="kits-view" class="view-section hidden">
+      <section class="product-showcase-box" style="text-align: center;">
+        <h2>Mindsprout Memory Activity Kit</h2>
+        <p class="subtext">A complete customized bundle with multiple games included.</p>
+
+        <!-- Price Badge -->
+        <div class="price-badge-wrap" style="margin-bottom: 1.5rem;">
+          <div class="price-badge">$60 - Multiple Games Included</div>
+        </div>
+
+        <p style="color: var(--color-text-muted); max-width: 650px; margin: 0 auto 2rem auto; font-size: 1.1rem;">
+          Every kit comes fully stocked with our custom premium storage box, thick easy-to-grip tactile matching cards, large-print visual guides, and a 30-day progress tracker card designed specifically to help preserve memory and cognitive independence.
+        </p>
+      </section>
+
+      <!-- CHECKOUT ACTION SECTION WITH GOOGLE FORM EMBED -->
+      <section class="cta-section" id="signup-section-kits">
+        <div class="checkout-action-section" style="padding: 20px; background: #FFFFFF; border: 1px solid #BCD4C7; border-radius: 8px; margin: 20px 0;">
+          <h3>Get Your Bundle</h3>
+          
+          <!-- EMBEDDED GOOGLE FORM -->
+          <div class="form-embed-wrapper" id="signup-form-embed-kits" style="margin-top: 15px;">
+            <iframe src="https://docs.google.com/forms/d/e/1FAIpQLScFYoYa81jNon0BvSCBZG7t454q5YW_aO_hFycmft6FAaV5uQ/viewform?embedded=true" width="640" height="719" frameborder="0" marginheight="0" marginwidth="0">Loading…</iframe>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ABOUT US VIEW -->
+    <div id="about-view" class="view-section hidden">
+      <!-- OUR GOAL SECTION -->
+      <section class="goal-box">
+        <h2>Our Goal</h2>
+        <p>At Mindsprout, our core mission is simple yet vital: we want to help individuals struggling with early-stage dementia actively protect their cognitive health and prevent their memory from getting worse.</p>
+        <p>We believe that daily, structured, and enjoyable cognitive exercises should be accessible and dignified. By making brain training engaging and stress-free in under ten minutes a day, our goal is to preserve independence, spark joy, and empower families along every step of the journey.</p>
+      </section>
+
+      <!-- MEET THE FOUNDERS SECTION -->
+      <section class="founders-section">
+        <h2>Meet Our Founders</h2>
+        <p class="subtext">The story and team behind Mindsprout.</p>
+        
+        <div class="founders-grid">
+          <a href="https://www.linkedin.com/in/sophia-tung-700474425/" target="_blank" rel="noopener noreferrer" class="founder-card">
+            <div class="founder-avatar">🌱</div>
+            <h3>Sophia Tung</h3>
+            <div class="founder-role">Co-Founder, Lead Creator & Developer</div>
+            <p>Passionate about building dignified, stress-free activity tools that help families stay connected and confident every day.</p>
+          </a>
+
+          <a href="https://www.linkedin.com/in/emilytomassob47466425" target="_blank" rel="noopener noreferrer" class="founder-card">
+            <div class="founder-avatar">💡</div>
+            <h3>Emily Tomasso</h3>
+            <div class="founder-role">Co-Founder, Design & Research</div>
+            <p>Dedicated to crafting accessible, brain-healthy puzzles supported by research to slow cognitive decline with care.</p>
+          </a>
+        </div>
+      </section>
+
+      <!-- CAREGIVER TIPS & DAILY ROUTINE SECTION -->
+      <section class="goal-box" style="border-left-color: var(--color-accent-terracotta);">
+        <h2>Caregiver Tips & Daily Routine</h2>
+        <p>To help you get the most out of your Mindsprout activity kit and create a comforting daily habit, keep these key guidelines in mind:</p>
+        
+        <div class="steps-list" style="margin-top: 1rem;">
+          <div class="step-card" style="background: #FFFFFF;">
+            <div class="step-number" style="background: var(--color-accent-terracotta);">1</div>
+            <div class="step-content">
+              <h3>Play games for 5 to 10 minutes a day</h3>
+              <p>Keep sessions short, sweet, and stress-free to build a consistent habit without causing fatigue or frustration.</p>
+            </div>
+          </div>
+
+          <div class="step-card" style="background: #FFFFFF;">
+            <div class="step-number" style="background: var(--color-accent-terracotta);">2</div>
+            <div class="step-content">
+              <h3>Record how long you take to finish puzzles/games each day</h3>
+              <p>Use your tracker card to note daily completion times, celebrating small wins and monitoring progress smoothly over time.</p>
+            </div>
+          </div>
+
+          <div class="step-card" style="background: #FFFFFF;">
+            <div class="step-number" style="background: var(--color-accent-terracotta);">3</div>
+            <div class="step-content">
+              <h3>Switch out between the games every so often</h3>
+              <p>Rotate puzzle cards and matching activities regularly to keep cognitive engagement fresh, exciting, and stimulating.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- THE REAL DAILY STRUGGLE SECTION -->
+      <section class="problem-box">
+        <h2>The Real Daily Struggle</h2>
+        <p class="quote-text">“I walked into the kitchen to make tea, stood in front of the counter, and had no idea why I was in the room or what I was supposed to do next.”</p>
+        <p><strong>What it is costing you right now:</strong> It is the moment you freeze at the kitchen sink, holding a kettle, completely unable to remember what step comes next while your family watches silently from the table. Missing small steps creates anxiety and steals your independence day by day.</p>
+      </section>
+
+      <!-- BACKED BY BRAIN RESEARCH SECTION -->
+      <section class="proof-box">
+        <h2>Backed By Brain Research</h2>
+        <div class="proof-metric">Proven Cognitive Benefits</div>
+        <p>Scientific studies show that engaging in regular visual matching, memory exercises, and tactile puzzles helps strengthen neural connections in early-stage dementia.</p>
+        <p><em>“Daily targeted brain games create structured mental exercise—helping patients maintain focus, preserve daily skills, and slow down cognitive decline.”</em></p>
+      </section>
+
+      <!-- COMMON QUESTIONS SECTION -->
+      <section>
+        <h2>Common Questions</h2>
+        
+        <div class="faq-item">
+          <div class="faq-question">1. Is $60 worth it for a game bundle?</div>
+          <p>Yes. Specialized dementia activities are usually expensive or built like childish toys. Mindsprout gives you a durable, dignified bundle of memory games and matching cards crafted specifically for adults. You protect your brain function for less than the cost of one missed doctor appointment.</p>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-question">2. Will learning these games be too hard or frustrating for me?</div>
+          <p>No. Learning new things can be hard, which is why we include large-print picture instructions. You do not need to memorize rules or read long pages of small text. If you can match pictures, you can start playing right away.</p>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-question">3. What stage of memory loss is Mindsprout designed for?</div>
+          <p>Mindsprout is specifically tailored for individuals experiencing early-to-mid stage dementia or mild cognitive impairment. The progressive design lets you start comfortably and scale up at your own pace.</p>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-question">4. What if my loved one gets frustrated or loses interest?</div>
+          <p>The activities take less than 10 minutes and feature zero timers or failure penalties, keeping them entirely stress-free. The large-print picture guide allows caregivers to easily guide and encourage pleasant, shared play.</p>
+        </div>
+      </section>
+    </div>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>&copy; 2026 Mindsprout. All rights reserved.</p>
+  </footer>
+
+  <!-- JAVASCRIPT FOR VIEW SWITCHING -->
+  <script>
+    console.log("Mindsprout Garden Theme Loaded successfully.");
+
+    function switchView(viewName) {
+      const shopView = document.getElementById('shop-view');
+      const kitsView = document.getElementById('kits-view');
+      const aboutView = document.getElementById('about-view');
+      const btnShop = document.getElementById('btn-shop');
+      const btnKits = document.getElementById('btn-kits');
+      const btnAbout = document.getElementById('btn-about');
+
+      shopView.classList.add('hidden');
+      kitsView.classList.add('hidden');
+      aboutView.classList.add('hidden');
+      btnShop.classList.remove('active');
+      btnKits.classList.remove('active');
+      btnAbout.classList.remove('active');
+
+      if (viewName === 'shop') {
+        shopView.classList.remove('hidden');
+        btnShop.classList.add('active');
+      } else if (viewName === 'kits') {
+        kitsView.classList.remove('hidden');
+        btnKits.classList.add('active');
+      } else if (viewName === 'about') {
+        aboutView.classList.remove('hidden');
+        btnAbout.classList.add('active');
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  </script>
+
+</body>
+</html>
